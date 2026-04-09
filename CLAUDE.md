@@ -1,6 +1,63 @@
+
 # CLAUDE.md
 
 Factory Inventory Management System Demo with GitHub integration - Full-stack application with Vue 3 frontend, Python FastAPI backend, and in-memory mock data (no database).
+
+## Maintaining This Document
+
+**IMPORTANT**: Keep CLAUDE.md updated as the project evolves. When making significant changes:
+
+### When to Document
+- New architectural patterns or conventions emerge
+- API endpoints are added, removed, or significantly changed
+- Common issues/gotchas are discovered during development
+- New tools, libraries, or dependencies are added
+- Design system patterns change (colors, components, layouts)
+- File structure or locations change
+- Critical configuration or environment setup changes
+
+### What to Document
+- **API Changes**: Update the API Endpoints section with new routes, filters, or response formats
+- **Common Issues**: Add recurring bugs, edge cases, or mistakes to prevent repetition
+- **Patterns**: Document new architectural decisions, data flow patterns, or coding conventions
+- **File Locations**: Update if directories are reorganized or new key files are added
+- **Stack Changes**: Note if dependencies, frameworks, or major libraries are updated/replaced
+- **Tool Rules**: Add guidelines when new MCP tools, skills, or subagent patterns are introduced
+
+### How to Document
+- Keep entries concise and actionable
+- Use examples for clarity when describing patterns
+- Organize related information together
+- Remove outdated information rather than accumulating historical notes
+- Prioritize information that saves future debugging time
+
+### Change Log
+**REQUIRED**: Maintain `CHANGES.log` to track all modifications chronologically.
+
+**Format**: Each entry should include date, type, description, and files affected:
+```
+[2026-04-09] [FEATURE] Added user authentication system
+- Files: server/auth.py, client/src/views/Login.vue
+- Added JWT token validation and login UI component
+
+[2026-04-09] [FIX] Fixed inventory filter not applying to dashboard
+- Files: server/main.py:45, client/src/views/Dashboard.vue:120
+- Issue: Warehouse filter was ignored in summary calculations
+
+[2026-04-09] [REFACTOR] Consolidated API error handling
+- Files: server/main.py, server/errors.py (new)
+- Extracted error handlers into dedicated module
+```
+
+**Entry Types**: `[FEATURE]`, `[FIX]`, `[REFACTOR]`, `[DOCS]`, `[TEST]`, `[CONFIG]`, `[BREAKING]`
+
+**When to Log**:
+- Every commit should have a corresponding log entry
+- Include file paths and line numbers for non-trivial changes
+- Note breaking changes or migration steps required
+- Reference related GitHub issues/PRs when applicable
+
+**Keep It Current**: Log entries provide historical context that CLAUDE.md does not. Update the log before committing changes.
 
 ## Critical Tool Usage Rules
 

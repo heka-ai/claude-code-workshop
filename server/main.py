@@ -2,6 +2,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from typing import List, Optional
 from pydantic import BaseModel
+from datetime import datetime, timedelta
+import random
 from mock_data import inventory_items, orders, demand_forecasts, backlog_items, spending_summary, monthly_spending, category_spending, recent_transactions, purchase_orders
 
 app = FastAPI(title="Factory Inventory Management System")
@@ -80,6 +82,7 @@ class Order(BaseModel):
     actual_delivery: Optional[str] = None
     warehouse: Optional[str] = None
     category: Optional[str] = None
+    order_type: Optional[str] = None
 
 class DemandForecast(BaseModel):
     id: str
@@ -119,6 +122,17 @@ class CreatePurchaseOrderRequest(BaseModel):
     unit_cost: float
     expected_delivery_date: str
     notes: Optional[str] = None
+
+class RestockingItem(BaseModel):
+    sku: str
+    name: str
+    quantity: int
+    unit_cost: float
+
+class RestockingOrderRequest(BaseModel):
+    items: List[RestockingItem]
+    total_value: float
+    budget: float
 
 # API endpoints
 @app.get("/")
@@ -303,6 +317,52 @@ def get_monthly_trends():
     result = list(months.values())
     result.sort(key=lambda x: x['month'])
     return result
+
+@app.post("/api/restock")
+def create_restocking_order(request: RestockingOrderRequest):
+    """Create a new restocking order based on demand forecasts"""
+    # Generate unique order ID and number
+    order_id = str(len(orders) + 1)
+
+    # Count existing restocking orders to generate order number
+    restocking_count = sum(1 for o in orders if o.get('order_type') == 'restocking')
+    order_number = f"RSTK-2026-{str(restocking_count + 1).zfill(4)}"
+
+    # Get current date and calculate expected delivery (7-14 days)
+    order_date = datetime.now().isoformat()
+    lead_time_days = random.randint(7, 14)
+    expected_delivery = (datetime.now() + timedelta(days=lead_time_days)).isoformat()
+
+    # Convert request items to order items format
+    order_items = [
+        {
+            "sku": item.sku,
+            "name": item.name,
+            "quantity": item.quantity,
+            "unit_price": item.unit_cost
+        }
+        for item in request.items
+    ]
+
+    # Create new order object
+    new_order = {
+        "id": order_id,
+        "order_number": order_number,
+        "customer": "Internal Restocking",
+        "items": order_items,
+        "status": "Processing",
+        "order_date": order_date,
+        "expected_delivery": expected_delivery,
+        "total_value": request.total_value,
+        "order_type": "restocking",
+        "warehouse": None,
+        "category": None
+    }
+
+    # Add to in-memory orders list
+    orders.append(new_order)
+
+    return new_order
 
 if __name__ == "__main__":
     import uvicorn

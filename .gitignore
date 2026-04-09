@@ -45,6 +45,7 @@ client/dist/
 
 # Logs
 *.log
+!CHANGES.log
 logs/
 
 # Playwright MCP artifacts

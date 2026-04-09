@@ -1,0 +1,32 @@
+# CHANGES.log
+
+## Change History
+
+[2026-04-09] [TEST] Added comprehensive non-regression test suite
+- Files: tests/backend/test_non_regression.py (new), tests/frontend/test_non_regression.spec.js (new), tests/NON_REGRESSION_TESTS.md (new)
+- Backend: 60+ tests covering critical workflows, data consistency, filters, edge cases, business logic, security
+- Frontend: 30+ Playwright tests covering navigation, filters, restocking, error handling, responsive design
+- Documentation: Comprehensive guide explaining what non-regression tests are and why they matter
+- Coverage: Complete inventory workflow, order management, dashboard, restocking, filter combinations
+- Purpose: Prevent breaking changes and enable confident refactoring with automated safety net
+
+[2026-04-09] [CONFIG] Configured GitHub Actions and Dependabot
+- Files: .github/workflows/ci.yml (new), .github/dependabot.yml (new)
+- Added CI workflow: frontend tests (npm), backend tests (pytest with coverage)
+- Configured Dependabot: npm, pip, and GitHub Actions dependency updates
+- Scheduled weekly updates on Mondays with proper labels and commit prefixes
+- Ready to activate once pushed to GitHub
+
+[2026-04-09] [FEATURE] Added install-github-app skill
+- Files: .claude/skills/install-github-app/SKILL.md (new)
+- Created comprehensive guide for installing and configuring GitHub Apps
+- Includes setup instructions for Actions, Dependabot, and third-party apps
+- Covers verification, troubleshooting, and project-specific recommendations
+- Provides example workflows for CI and Dependabot configuration
+
+[2026-04-09] [DOCS] Added systematic documentation guidelines to CLAUDE.md
+- Files: CLAUDE.md:5-49
+- Added "Maintaining This Document" section with guidelines for when/what/how to document
+- Added "Change Log" section requiring CHANGES.log for tracking all modifications
+- Established format: date, type, description, files affected, and entry types
+- Purpose: Ensure project documentation stays current and changes are tracked chronologically
